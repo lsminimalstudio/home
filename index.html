@@ -1006,7 +1006,113 @@ footer {
     animation: none !important;
   }
 }
+/* ==============================
+   RESPONSIVE MOBILE OPTIMIZATION
+============================== */
 
+.hero {
+  background: #242424 url("villa-poster.jpg") center / cover no-repeat;
+}
+
+.hero video {
+  pointer-events: none;
+}
+
+.hero-overlay {
+  pointer-events: none;
+}
+
+/* TABLET & MOBILE */
+
+@media (max-width: 900px) {
+
+  html {
+    scroll-padding-top: 76px;
+  }
+
+  .hero {
+    height: auto;
+    min-height: 76vh;
+    min-height: 76svh;
+    padding: 48px 0;
+  }
+
+  .hero-content {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .hero video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .services-grid,
+  .experience-grid,
+  .pricing-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}
+
+/* SMARTPHONES */
+
+@media (max-width: 480px) {
+
+  .hero-content {
+    padding: 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 10vw, 49px);
+    letter-spacing: -2px;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 300px;
+    margin-inline: auto;
+  }
+
+  .nav-inner {
+    gap: 8px;
+    padding-inline: 14px;
+  }
+
+  .nav-right {
+    gap: 8px;
+  }
+
+  .menu-toggle {
+    min-width: 40px;
+    min-height: 44px;
+  }
+
+  .lang-btn {
+    min-height: 44px;
+  }
+
+  .price-top {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .price.price-custom {
+    text-align: left;
+  }
+
+  .contact-email {
+    overflow-wrap: anywhere;
+  }
+
+}
 </style>
 </head>
 
@@ -2636,7 +2742,63 @@ if (
 document.getElementById(
   "year"
 ).textContent = new Date().getFullYear();
+/* ==============================
+   MOBILE BACKGROUND VIDEO
+   iOS & Android
+============================== */
 
+(() => {
+
+  const video = document.getElementById("heroVideo");
+
+  if (!video) return;
+
+  video.defaultMuted = true;
+  video.muted = true;
+  video.playsInline = true;
+
+  const tryPlay = () => {
+
+    if (document.hidden || !video.paused || video.error) {
+      return;
+    }
+
+    const playPromise = video.play();
+
+    if (playPromise !== undefined) {
+
+      playPromise.catch(() => {
+        // Autoplay restricted by browser.
+      });
+
+    }
+
+  };
+
+  video.addEventListener("canplay", tryPlay);
+
+  window.addEventListener("pageshow", tryPlay);
+
+  document.addEventListener(
+    "visibilitychange",
+    tryPlay
+  );
+
+  document.addEventListener(
+    "touchend",
+    tryPlay,
+    { passive: true }
+  );
+
+  document.addEventListener(
+    "click",
+    tryPlay,
+    { passive: true }
+  );
+
+  tryPlay();
+
+})();
 </script>
 
 </body>
