@@ -1096,9 +1096,20 @@ footer {
 
 <section class="hero" id="home">
 
-  <video autoplay muted loop playsinline preload="metadata">
-    <source src="villa.mp4" type="video/mp4">
-  </video>
+<video
+  id="heroVideo"
+  autoplay
+  muted
+  loop
+  playsinline
+  webkit-playsinline
+  preload="auto"
+  poster="villa-poster.jpg"
+  aria-hidden="true">
+
+  <source src="villa.mp4" type="video/mp4">
+
+</video>
 
   <div class="hero-overlay"></div>
 
